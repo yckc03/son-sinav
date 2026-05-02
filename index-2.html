@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İslam Dersleri Sınavı</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --g1:#0f4c2a; --g2:#1a6b3c; --g3:#2d8a52; --g4:#e8f5ee;
+  --gold:#c9954a; --gold-l:#fdf6e3; --gold-d:#a07830;
+  --dark:#0d1f14; --text:#1e2d24; --muted:#6b7c70;
+  --border:#d8e6dc; --white:#ffffff; --bg:#f4f7f5;
+  --rad:14px; --shadow:0 4px 24px rgba(15,76,42,0.10);
+  --shadow-sm:0 2px 10px rgba(15,76,42,0.08);
+  --red:#dc2626; --red-l:#fee2e2;
+  --amber:#d97706; --amber-l:#fef3c7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.screen{display:none}
+.screen.active{display:flex;flex-direction:column;min-height:100vh;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* PATTERN BG */
+.pattern-bg{
+  background-color:var(--g1);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='none' stroke='rgba(255,255,255,0.06)' stroke-width='1'/%3E%3Ccircle cx='30' cy='30' r='10' fill='none' stroke='rgba(255,255,255,0.05)' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+/* HEADER */
+.header{padding:1rem 1.5rem;display:flex;align-items:center;gap:1rem;position:relative;overflow:hidden}
+.header.dark{background:var(--g1);color:white;box-shadow:0 2px 12px rgba(0,0,0,0.25)}
+.header-icon{font-size:26px;line-height:1}
+.header h1{font-size:19px;font-weight:700;letter-spacing:-.3px}
+.header p{font-size:12px;opacity:.75;margin-top:1px}
+.header-right{margin-left:auto;display:flex;align-items:center;gap:.6rem}
+
+/* TIMER */
+.timer-badge{
+  background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);
+  color:white;border-radius:8px;padding:5px 12px;font-size:15px;font-weight:700;
+  font-variant-numeric:tabular-nums;letter-spacing:.5px;
+  display:flex;align-items:center;gap:5px;
+}
+.timer-badge.warn{background:rgba(220,38,38,0.3);border-color:rgba(220,38,38,0.5);animation:pulse .8s ease-in-out infinite}
+.timer-badge.crit{background:rgba(220,38,38,0.6);border-color:#dc2626;animation:pulse .4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.timer-icon{font-size:14px}
+
+/* FLAG BTN */
+.flag-btn{
+  background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);
+  color:white;border-radius:8px;padding:5px 11px;font-size:13px;
+  cursor:pointer;transition:all .2s;font-family:'Nunito',sans-serif;font-weight:600;
+}
+.flag-btn:hover{background:rgba(255,255,255,0.22)}
+.flag-btn.flagged{background:rgba(201,149,74,0.4);border-color:var(--gold)}
+
+/* CONTAINER */
+.container{max-width:680px;margin:0 auto;padding:1.25rem 1.25rem 2rem;flex:1}
+
+/* CARD */
+.card{background:var(--white);border-radius:var(--rad);box-shadow:var(--shadow);padding:1.75rem;margin-bottom:1.1rem}
+.card-sm{padding:1.25rem}
+
+/* WELCOME */
+.welcome-bismillah{font-family:'Amiri',serif;font-size:32px;color:var(--g1);text-align:center;margin-bottom:.4rem;line-height:1.4}
+.welcome-sub{text-align:center;color:var(--muted);margin-bottom:1.5rem;font-size:14px;font-weight:500}
+.units-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.unit-badge{padding:5px 13px;border-radius:20px;font-size:12px;font-weight:700;letter-spacing:.2px}
+.badge-itikad{background:#e8edf8;color:#2a4a8a}
+.badge-ibadet{background:var(--g4);color:var(--g1)}
+.badge-siyer{background:var(--gold-l);color:var(--gold-d)}
+.info-box{background:linear-gradient(135deg,var(--g4),#d0ebd9);border:1px solid #b8dfc5;border-radius:10px;padding:1rem;font-size:13px;color:var(--g1);margin-bottom:1.1rem;line-height:1.7}
+.info-box strong{font-weight:700}
+
+/* INPUTS */
+.input-group{margin-bottom:.9rem}
+.input-group label{display:block;font-size:13px;font-weight:700;margin-bottom:.35rem;color:var(--text)}
+.input-group input{
+  width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:9px;
+  font-size:15px;font-family:'Nunito',sans-serif;outline:none;transition:border-color .2s,box-shadow .2s;
+  background:var(--white);color:var(--text);
+}
+.input-group input:focus{border-color:var(--g2);box-shadow:0 0 0 3px rgba(26,107,60,0.12)}
+.input-group input[type=password]{letter-spacing:4px;font-size:18px;text-align:center}
+
+/* BUTTONS */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:12px 22px;border-radius:9px;font-size:15px;font-weight:700;
+  font-family:'Nunito',sans-serif;cursor:pointer;border:none;transition:all .2s;width:100%;
+}
+.btn-primary{background:var(--g2);color:white}
+.btn-primary:hover{background:var(--g1);transform:translateY(-1px);box-shadow:0 4px 12px rgba(26,107,60,0.3)}
+.btn-secondary{background:var(--white);color:var(--g2);border:2px solid var(--g2)}
+.btn-secondary:hover{background:var(--g4)}
+.btn-gold{background:var(--gold);color:white}
+.btn-gold:hover{background:var(--gold-d);transform:translateY(-1px)}
+.btn-danger{background:var(--red);color:white}
+.btn-danger:hover{background:#b91c1c}
+.btn-sm{width:auto;padding:7px 15px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none !important}
+
+/* PROGRESS */
+.progress-wrap{margin-bottom:1rem}
+.progress-top{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,0.75);margin-bottom:.35rem;font-weight:600}
+.progress-bar{height:4px;background:rgba(255,255,255,0.2);border-radius:3px;overflow:hidden}
+.progress-fill{height:4px;background:var(--gold);border-radius:3px;transition:width .4s cubic-bezier(.4,0,.2,1)}
+
+/* QUESTION OVERVIEW GRID */
+.q-overview{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:5px;
+  margin-bottom:1rem;padding:1rem;background:rgba(255,255,255,0.08);
+  border-radius:10px;
+}
+.q-dot{
+  width:34px;height:34px;border-radius:7px;display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;cursor:pointer;transition:all .15s;
+  background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.6);border:1px solid transparent;
+}
+.q-dot:hover{background:rgba(255,255,255,0.22);color:white}
+.q-dot.answered{background:rgba(255,255,255,0.2);color:white;border-color:rgba(255,255,255,0.3)}
+.q-dot.flagged{background:rgba(201,149,74,0.35);color:var(--gold);border-color:var(--gold)}
+.q-dot.current{background:white;color:var(--g1);box-shadow:0 2px 8px rgba(0,0,0,0.2)}
+.q-dot.answered.flagged{background:rgba(201,149,74,0.35);color:var(--gold);border-color:var(--gold)}
+
+/* QUESTION CARD */
+.q-header{display:flex;align-items:center;gap:.6rem;margin-bottom:.75rem;flex-wrap:wrap}
+.q-unit-tag{padding:4px 10px;border-radius:6px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.q-type-tag{padding:4px 10px;border-radius:6px;font-size:11px;font-weight:700}
+.tag-mc{background:#e8edf8;color:#2a4a8a}
+.tag-open{background:var(--gold-l);color:var(--gold-d)}
+.q-text{font-size:17px;font-weight:600;color:var(--text);line-height:1.65;margin-bottom:1.25rem}
+
+/* OPTIONS */
+.option{
+  display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;
+  padding:12px 15px;margin-bottom:7px;border:1.5px solid var(--border);
+  border-radius:9px;background:var(--white);color:var(--text);
+  font-size:14px;font-weight:500;font-family:'Nunito',sans-serif;
+  cursor:pointer;transition:all .18s;
+}
+.option:hover{border-color:var(--g3);background:var(--g4)}
+.option.selected{border-color:var(--g2);background:var(--g4)}
+.option-letter{
+  width:28px;height:28px;border-radius:50%;background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:800;flex-shrink:0;transition:all .18s;
+  color:var(--muted);
+}
+.option.selected .option-letter{background:var(--g2);color:white}
+
+/* OPEN TEXTAREA */
+.open-ta{
+  width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:9px;
+  font-size:14px;font-family:'Nunito',sans-serif;resize:vertical;min-height:100px;
+  outline:none;transition:border-color .2s,box-shadow .2s;color:var(--text);
+}
+.open-ta:focus{border-color:var(--g2);box-shadow:0 0 0 3px rgba(26,107,60,0.12)}
+.char-count{font-size:11px;color:var(--muted);text-align:right;margin-top:4px;font-weight:600}
+
+/* NAV BUTTONS */
+.nav-row{display:flex;gap:.7rem}
+.nav-row .btn{flex:1}
+
+/* GRADING SCREEN */
+.grading-card{text-align:center;padding:3rem 1.5rem}
+.grading-spinner{
+  width:56px;height:56px;border:4px solid var(--border);border-top-color:var(--g2);
+  border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 1.5rem;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.grading-title{font-size:20px;font-weight:700;color:var(--g1);margin-bottom:.5rem}
+.grading-sub{color:var(--muted);font-size:14px;line-height:1.6}
+.grading-steps{margin-top:1.5rem;text-align:left;max-width:320px;margin-inline:auto}
+.grading-step{
+  display:flex;align-items:center;gap:.7rem;padding:.5rem .75rem;
+  border-radius:8px;margin-bottom:.4rem;font-size:13px;font-weight:600;color:var(--muted);
+  transition:all .3s;
+}
+.grading-step.done{color:var(--g1);background:var(--g4)}
+.grading-step.active{color:var(--g2);background:var(--g4);animation:pulse .8s ease-in-out infinite}
+.grading-step-icon{font-size:16px;width:20px;text-align:center}
+
+/* RESULT SCREEN */
+.result-hero{text-align:center;padding:2rem 1rem 1.5rem;background:linear-gradient(135deg,var(--g1),var(--g2));border-radius:var(--rad);margin-bottom:1rem;color:white;position:relative;overflow:hidden}
+.result-hero::before{content:'بِسْمِ اللَّهِ';font-family:'Amiri',serif;font-size:22px;opacity:.15;position:absolute;top:10px;right:15px}
+.result-name{font-size:14px;opacity:.8;margin-bottom:.25rem;font-weight:500}
+.result-score-wrap{margin:1rem 0}
+.result-score-num{font-size:68px;font-weight:800;line-height:1;letter-spacing:-3px}
+.result-score-pct{font-size:20px;font-weight:600;opacity:.8}
+.result-score-detail{font-size:14px;opacity:.7;margin-top:.5rem;font-weight:500}
+.result-message{font-size:17px;font-weight:700;margin-top:.75rem;line-height:1.5}
+.result-arabic{font-family:'Amiri',serif;font-size:22px;margin-top:.4rem;opacity:.85}
+.result-grade-pill{
+  display:inline-block;padding:6px 20px;border-radius:20px;font-size:13px;font-weight:800;
+  margin-top:.75rem;letter-spacing:.3px;
+}
+.grade-excellent{background:rgba(255,255,255,0.25);color:white;border:1.5px solid rgba(255,255,255,0.5)}
+.grade-good{background:rgba(201,149,74,0.35);color:#fde68a;border:1.5px solid rgba(201,149,74,0.5)}
+.grade-pass{background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.8);border:1.5px solid rgba(255,255,255,0.2)}
+.grade-fail{background:rgba(220,38,38,0.3);color:#fca5a5;border:1.5px solid rgba(220,38,38,0.4)}
+
+/* UNIT BREAKDOWN */
+.unit-breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:1rem}
+.unit-card{background:var(--white);border-radius:10px;box-shadow:var(--shadow-sm);padding:.9rem;text-align:center;border:1px solid var(--border)}
+.unit-card-name{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);margin-bottom:.5rem}
+.unit-card-pct{font-size:24px;font-weight:800;color:var(--g1)}
+.unit-card-bar{height:4px;background:var(--border);border-radius:3px;margin-top:.4rem;overflow:hidden}
+.unit-card-fill{height:4px;border-radius:3px;background:var(--g2);transition:width 1s ease}
+
+/* REVIEW */
+.review-item{border-radius:10px;border:1px solid var(--border);padding:.9rem 1rem;margin-bottom:.6rem;transition:border-color .2s}
+.review-correct{border-color:#86efac;background:#f0fdf4}
+.review-partial{border-color:#fcd34d;background:#fffbeb}
+.review-wrong{border-color:#fca5a5;background:#fef2f2}
+.review-q{font-size:13px;font-weight:700;margin-bottom:.35rem;display:flex;align-items:flex-start;gap:.4rem}
+.review-icon{flex-shrink:0;font-size:14px}
+.review-given{font-size:12px;color:var(--muted);margin-top:.25rem}
+.review-feedback{font-size:12px;color:var(--g2);margin-top:.25rem;font-style:italic;font-weight:600}
+.review-score{font-size:12px;font-weight:700;margin-top:.25rem}
+.review-score.s2{color:var(--g2)}
+.review-score.s1{color:var(--amber)}
+.review-score.s0{color:var(--red)}
+
+/* TEACHER */
+.hoca-card{
+  background:linear-gradient(135deg,var(--g1),#0d3b26);color:white;
+  border-radius:var(--rad);padding:1.25rem 1.5rem;margin-bottom:1rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.hoca-avatar{
+  width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,0.15);
+  border:2px solid rgba(255,255,255,0.3);display:flex;align-items:center;
+  justify-content:center;font-size:26px;flex-shrink:0;
+}
+.hoca-name{font-size:17px;font-weight:800;margin-bottom:.2rem}
+.hoca-title{font-size:12px;opacity:.7;font-weight:500}
+.hoca-quote{font-size:13px;font-style:italic;opacity:.85;margin-top:.4rem;line-height:1.5}
+.hoca-arabic{font-family:'Amiri',serif;font-size:16px;opacity:.7;margin-top:.25rem}
+
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-bottom:1rem}
+.stat-card{background:var(--white);border-radius:10px;box-shadow:var(--shadow-sm);padding:.9rem;text-align:center;border:1px solid var(--border)}
+.stat-num{font-size:28px;font-weight:800;color:var(--g1)}
+.stat-label{font-size:11px;color:var(--muted);margin-top:.2rem;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+
+/* STUDENT LIST */
+.student-row{
+  background:var(--white);border-radius:10px;box-shadow:var(--shadow-sm);
+  padding:.9rem 1.1rem;margin-bottom:.6rem;display:flex;align-items:center;
+  justify-content:space-between;gap:.6rem;flex-wrap:wrap;cursor:pointer;
+  border:1px solid var(--border);transition:all .18s;
+}
+.student-row:hover{border-color:var(--g3);transform:translateY(-1px);box-shadow:var(--shadow)}
+.student-name{font-weight:700;font-size:15px}
+.student-meta{font-size:11px;color:var(--muted);margin-top:2px;font-weight:500}
+.score-badge{padding:5px 14px;border-radius:20px;font-size:14px;font-weight:800}
+.score-high{background:var(--g4);color:var(--g1)}
+.score-mid{background:var(--amber-l);color:#92400e}
+.score-low{background:var(--red-l);color:#991b1b}
+
+/* TABS */
+.tab-row{display:flex;gap:.5rem;margin-bottom:1rem;background:var(--bg);border-radius:9px;padding:4px}
+.tab{
+  flex:1;padding:8px 14px;border-radius:7px;font-size:13px;font-weight:700;
+  cursor:pointer;border:none;background:transparent;font-family:'Nunito',sans-serif;
+  color:var(--muted);transition:all .18s;
+}
+.tab.active{background:var(--white);color:var(--g1);box-shadow:var(--shadow-sm)}
+
+/* DETAIL ANSWER */
+.answer-row{padding:.9rem 1rem;border-radius:9px;margin-bottom:.6rem;border:1px solid}
+.answer-correct{border-color:#86efac;background:#f0fdf4}
+.answer-wrong{border-color:#fca5a5;background:#fef2f2}
+.answer-partial{border-color:#fcd34d;background:#fffbeb}
+.answer-q{font-size:13px;font-weight:700;margin-bottom:.3rem}
+.answer-given{font-size:12px;color:var(--muted);margin-top:.2rem}
+.answer-pts{font-size:12px;font-weight:700;margin-top:.2rem}
+.answer-pts.p2{color:var(--g2)}
+.answer-pts.p1{color:var(--amber)}
+.answer-pts.p0{color:var(--red)}
+.ai-note{font-size:11px;color:var(--muted);font-style:italic;margin-top:.25rem}
+
+/* MISC */
+.divider{height:1px;background:var(--border);margin:1.25rem 0}
+.empty-state{text-align:center;padding:2.5rem 1rem;color:var(--muted)}
+.empty-icon{font-size:40px;margin-bottom:.75rem}
+.empty-text{font-size:14px;font-weight:600}
+.hoca-message-box{
+  background:var(--gold-l);border:1px solid #f0d9a0;border-radius:10px;
+  padding:.9rem 1rem;font-size:13px;color:var(--gold-d);margin-bottom:1rem;
+  line-height:1.65;font-weight:600;
+}
+
+/* CONFETTI */
+.confetti-wrap{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+.confetti-piece{
+  position:absolute;width:10px;height:10px;top:-10px;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(100vh) rotate(720deg);opacity:0}
+}
+
+/* REVIEW TOGGLE */
+.review-section{margin-top:.5rem}
+.review-toggle{
+  background:none;border:none;cursor:pointer;font-family:'Nunito',sans-serif;
+  font-size:13px;font-weight:700;color:var(--g2);padding:.5rem 0;
+  display:flex;align-items:center;gap:.4rem;
+}
+.review-toggle-icon{transition:transform .2s;font-size:12px}
+.review-toggle.open .review-toggle-icon{transform:rotate(90deg)}
+
+/* EXPORT BTN */
+.export-btn{
+  display:inline-flex;align-items:center;gap:.4rem;padding:7px 14px;
+  border-radius:8px;font-size:12px;font-weight:700;border:1.5px solid var(--g2);
+  color:var(--g2);background:transparent;cursor:pointer;font-family:'Nunito',sans-serif;
+  transition:all .18s;
+}
+.export-btn:hover{background:var(--g4)}
+
+/* CHART BAR */
+.mini-chart{margin:1rem 0}
+.chart-row{display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem}
+.chart-label{font-size:12px;font-weight:700;color:var(--muted);width:70px;flex-shrink:0;text-align:right}
+.chart-bar-wrap{flex:1;background:var(--border);border-radius:4px;height:10px;overflow:hidden}
+.chart-bar{height:10px;border-radius:4px;background:var(--g2);transition:width 1s ease}
+.chart-bar.amber{background:var(--amber)}
+.chart-bar.red{background:var(--red)}
+.chart-pct{font-size:12px;font-weight:700;color:var(--g1);width:36px;text-align:right}
+
+/* SEARCH */
+.search-input{
+  width:100%;padding:9px 13px;border:1.5px solid var(--border);border-radius:8px;
+  font-size:13px;font-family:'Nunito',sans-serif;outline:none;
+  transition:border-color .2s;margin-bottom:.75rem;
+}
+.search-input:focus{border-color:var(--g2)}
+
+/* BADGE EARNED */
+.badge-earned{
+  display:inline-flex;align-items:center;gap:.4rem;background:var(--gold-l);
+  border:1px solid #f0d9a0;border-radius:20px;padding:4px 12px;
+  font-size:12px;font-weight:700;color:var(--gold-d);margin:.2rem;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+/* RESUME BANNER */
+.resume-banner{
+  background:var(--gold-l);border:1.5px solid #f0d9a0;border-radius:10px;
+  padding:.9rem 1rem;font-size:13px;color:var(--gold-d);margin-bottom:1rem;
+  display:flex;align-items:center;gap:.75rem;font-weight:600;
+}
+.resume-banner strong{font-weight:800}
+.resume-actions{display:flex;gap:.5rem;margin-top:.5rem}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════ WELCOME ═══════════════════════════════════════ -->
+<div class="screen active" id="screen-welcome">
+  <div class="header dark pattern-bg">
+    <div class="header-icon">🕌</div>
+    <div>
+      <h1>İslam Dersleri Sınavı</h1>
+      <p>IGMG Ders Kitabı — Kapsamlı Sınav</p>
+    </div>
+  </div>
+  <div class="container">
+    <div id="resume-banner-wrap"></div>
+    <div class="card">
+      <div class="welcome-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <p class="welcome-sub">Allah'ın adıyla sınava başlayalım</p>
+      <div class="units-row">
+        <span class="unit-badge badge-itikad">İtikad Ünitesi</span>
+        <span class="unit-badge badge-ibadet">İbadet Ünitesi</span>
+        <span class="unit-badge badge-siyer">Siyer Ünitesi</span>
+      </div>
+      <div class="info-box">
+        📋 Bu sınav <strong>45 soru</strong> içermektedir (çoktan seçmeli + açık uçlu).<br>
+        ⏱️ Sınav süresi: <strong>60 dakika</strong> — süre bitince otomatik teslim edilir.<br>
+        🤖 Açık uçlu cevaplar <strong>yapay zeka</strong> tarafından değerlendirilir.<br>
+        ✅ Sınav bitince <strong>sonuçlarınızı anında</strong> görebilirsiniz.
+      </div>
+      <div class="input-group">
+        <label>Adınız ve Soyadınız</label>
+        <input type="text" id="student-name" placeholder="Örn: Ahmed Yılmaz" autocomplete="off"/>
+      </div>
+      <div class="input-group">
+        <label>Sınıfınız</label>
+        <input type="text" id="student-class" placeholder="Örn: 5. Sınıf" autocomplete="off"/>
+      </div>
+      <button class="btn btn-primary" onclick="startExam()">Sınava Başla →</button>
+    </div>
+    <div class="card card-sm">
+      <p style="font-size:13px;font-weight:700;margin-bottom:.75rem;color:var(--text)">🔐 Hoca Bey Girişi</p>
+      <div class="input-group" style="margin-bottom:.75rem">
+        <label>Şifre</label>
+        <input type="password" id="teacher-pin" placeholder="••••" maxlength="8"/>
+      </div>
+      <button class="btn btn-secondary" onclick="teacherLogin()">Hoca Bey Paneline Git</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ EXAM ═══════════════════════════════════════ -->
+<div class="screen" id="screen-exam">
+  <div class="header dark pattern-bg">
+    <div>
+      <h1 id="exam-hdr-name">Sınav</h1>
+      <p id="exam-hdr-sub">İslam Dersleri</p>
+    </div>
+    <div class="header-right">
+      <button class="flag-btn" id="flag-btn" onclick="toggleFlag()">🚩 İşaretle</button>
+      <div class="timer-badge" id="timer-display">⏱ 60:00</div>
+    </div>
+  </div>
+  <div style="background:var(--g1);padding:0 1.25rem .9rem">
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span id="q-counter">Soru 1 / 45</span>
+        <span id="q-unit-label">İtikad Ünitesi</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:2%"></div></div>
+    </div>
+    <div id="q-overview" class="q-overview"></div>
+  </div>
+  <div class="container" style="padding-top:1rem">
+    <div class="card" id="q-card">
+      <div class="q-header" id="q-header"></div>
+      <div class="q-text" id="q-text"></div>
+      <div id="options-wrap"></div>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-secondary" id="btn-prev" onclick="prevQ()" style="display:none">← Geri</button>
+      <button class="btn btn-primary" id="btn-next" onclick="nextQ()">İleri →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ GRADING ═══════════════════════════════════════ -->
+<div class="screen" id="screen-grading">
+  <div class="header dark pattern-bg">
+    <div class="header-icon">🤖</div>
+    <div><h1>Değerlendiriliyor</h1><p>Yapay Zeka Cevapları Kontrol Ediyor</p></div>
+  </div>
+  <div class="container">
+    <div class="card grading-card">
+      <div class="grading-spinner"></div>
+      <div class="grading-title">Hoca Bey Kontrol Ediyor...</div>
+      <div class="grading-sub">Açık uçlu cevaplarınız yapay zeka tarafından<br>özenle değerlendiriliyor. Lütfen bekleyiniz.</div>
+      <div class="grading-steps" id="grading-steps">
+        <div class="grading-step active" id="gstep-0"><span class="grading-step-icon">📝</span> Çoktan seçmeli sorular kontrol ediliyor</div>
+        <div class="grading-step" id="gstep-1"><span class="grading-step-icon">🤖</span> Açık uçlu sorular AI ile değerlendiriliyor</div>
+        <div class="grading-step" id="gstep-2"><span class="grading-step-icon">📊</span> Sonuçlar hesaplanıyor</div>
+        <div class="grading-step" id="gstep-3"><span class="grading-step-icon">💾</span> Kaydediliyor</div>
+      </div>
+      <div id="grading-progress-text" style="font-size:12px;color:var(--muted);margin-top:.75rem;font-weight:600"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ RESULT ═══════════════════════════════════════ -->
+<div class="screen" id="screen-result">
+  <div class="header dark pattern-bg">
+    <div class="header-icon">🏆</div>
+    <div><h1>Sınav Sonucunuz</h1><p>Detaylı değerlendirme aşağıda</p></div>
+  </div>
+  <div class="container">
+    <div id="result-hero-wrap"></div>
+    <div class="unit-breakdown" id="unit-breakdown"></div>
+    <div class="card card-sm" id="badges-card" style="display:none">
+      <p style="font-size:13px;font-weight:700;margin-bottom:.6rem">🏅 Kazandığınız Rozetler</p>
+      <div id="badges-wrap"></div>
+    </div>
+    <div class="card card-sm">
+      <button class="review-toggle" id="review-toggle-btn" onclick="toggleReview()">
+        <span>📋 Cevaplarımı Göster / Gizle</span>
+        <span class="review-toggle-icon">▶</span>
+      </button>
+      <div class="review-section" id="review-section" style="display:none">
+        <div id="review-list"></div>
+      </div>
+    </div>
+    <button class="btn btn-secondary" onclick="newExam()" style="margin-top:.5rem">↩ Yeni Sınav</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ TEACHER ═══════════════════════════════════════ -->
+<div class="screen" id="screen-teacher">
+  <div class="header dark pattern-bg">
+    <div class="header-icon">📊</div>
+    <div><h1>Hoca Bey Paneli</h1><p>Sınav Sonuçları ve Analizler</p></div>
+    <div class="header-right">
+      <button class="flag-btn" onclick="showScreen('screen-welcome')">✕ Çıkış</button>
+    </div>
+  </div>
+  <div class="container">
+    <div class="hoca-card">
+      <div class="hoca-avatar">👳</div>
+      <div>
+        <div class="hoca-name">Hoca Mehmet Efendi</div>
+        <div class="hoca-title">İslam Dersleri Öğretmeni • IGMG</div>
+        <div id="hoca-quote" class="hoca-quote"></div>
+        <div id="hoca-arabic" class="hoca-arabic"></div>
+      </div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-num" id="st-total">0</div><div class="stat-label">Öğrenci</div></div>
+      <div class="stat-card"><div class="stat-num" id="st-avg">—</div><div class="stat-label">Ortalama</div></div>
+      <div class="stat-card"><div class="stat-num" id="st-pass">0</div><div class="stat-label">Geçti ≥60%</div></div>
+    </div>
+    <div id="mini-chart-wrap" class="card card-sm" style="display:none">
+      <p style="font-size:13px;font-weight:700;margin-bottom:.75rem">📈 Ünite Ortalamaları</p>
+      <div class="mini-chart" id="mini-chart"></div>
+    </div>
+    <div class="tab-row">
+      <button class="tab active" onclick="showTeacherTab('list',this)">Öğrenci Listesi</button>
+      <button class="tab" onclick="showTeacherTab('detail',this)">Detay</button>
+    </div>
+    <div id="t-search-wrap" style="display:none">
+      <input class="search-input" id="t-search" placeholder="🔍 Öğrenci ara..." oninput="renderStudentList()"/>
+    </div>
+    <div id="tab-list">
+      <div id="student-list"></div>
+    </div>
+    <div id="tab-detail" style="display:none">
+      <div class="hoca-message-box">Soldaki listeden bir öğrenciye tıklayarak detaylarını görüntüleyin.</div>
+      <div id="detail-wrap"></div>
+    </div>
+    <div class="divider"></div>
+    <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+      <button class="export-btn" onclick="exportCSV()">📥 CSV İndir</button>
+      <button class="btn btn-danger btn-sm" onclick="clearAll()">🗑️ Tüm Sonuçları Sil</button>
+    </div>
+  </div>
+</div>
+
+<div class="confetti-wrap" id="confetti-wrap"></div>
+
+<script>
+const TEACHER_PIN = "hoca2024";
+const EXAM_MINUTES = 60;
+
+const HOCA_QUOTES = [
+  { q:"İlim öğrenmek her Müslümana farzdır.", ar:"اطلبوا العلم من المهد إلى اللحد", src:"Hz. Muhammed (s.a.v.)" },
+  { q:"Bir şeyi bilmiyorsan 'bilmiyorum' demek de ilimdir.", ar:"قُل لَّا أَعْلَمُ", src:"Kur'an" },
+  { q:"Cennete götüren yol ilim yolundan geçer.", ar:"من سلك طريقًا يبتغي فيه علمًا", src:"Hadis" },
+  { q:"Allahu Ekber! Bugünkü sonuçlar oldukça güzel.", ar:"الحمد لله", src:"Hoca Mehmet Efendi" },
+];
+
+const SCORE_MESSAGES = [
+  { min:90, msg:"MÂŞÂALLAHî Mükemmel bir performans!", ar:"مَا شَاء اللَّهُ", grade:"grade-excellent", label:"Üstün Başarı 🌟" },
+  { min:75, msg:"TEBRİKLER! Çok güzel bir sınav!", ar:"بَارَكَ اللَّهُ فِيكَ", grade:"grade-excellent", label:"Pekiyi 🎉" },
+  { min:60, msg:"İYİ! Biraz daha çalışmayla daha iyisini yaparsın.", ar:"وَفَّقَكَ اللَّهُ", grade:"grade-good", label:"İyi ✅" },
+  { min:40, msg:"GEÇER bir puan. Ama daha çok çalışmalısın!", ar:"اجتهد أكثر", grade:"grade-pass", label:"Geçer ⚠️" },
+  { min:0, msg:"Bu sefer olmadı. Ümit kesmeyip tekrar çalış!", ar:"إِنَّ مَعَ الْعُسْرِ يُسْرًا", grade:"grade-fail", label:"Yetersiz ❌" }
+];
+
+const BADGES = [
+  { id:"perfect", label:"Mükemmel", icon:"🌟", cond: r => r.percentage >= 95 },
+  { id:"itikad_master", label:"İtikad Ustası", icon:"🕋", cond: r => unitPct(r,"İtikad") >= 90 },
+  { id:"ibadet_master", label:"İbadet Ustası", icon:"🤲", cond: r => unitPct(r,"İbadet") >= 90 },
+  { id:"siyer_master", label:"Siyer Ustası", icon:"📖", cond: r => unitPct(r,"Siyer") >= 90 },
+  { id:"no_skip", label:"Eksiksiz", icon:"✅", cond: r => r.answers.every(a=>a.given!==undefined&&a.given!=='') },
+  { id:"fast", label:"Hızlı Düşünceli", icon:"⚡", cond: r => r.timeMinutes && r.timeMinutes < 25 },
+];
+
+function unitPct(r, unit) {
+  const ua = r.answers.filter(a=>a.unit===unit);
+  if(!ua.length) return 0;
+  const s = ua.reduce((x,a)=>x+a.score,0);
+  const m = ua.reduce((x,a)=>x+a.maxScore,0);
+  return Math.round(s/m*100);
+}
+
+// ═══════ QUESTIONS ═══════
+const ALL_QUESTIONS = [
+  {id:1,unit:"İtikad",unitClass:"badge-itikad",type:"mc",text:"'Din' kelimesinin anlamı nedir?",options:["Yalnızca namaz kılmak","Allah'a itaat, kanun ve yol","Sadece oruç tutmak","Camide ibadet etmek"],correct:1},
+  {id:2,unit:"İtikad",unitClass:"badge-itikad",type:"mc",text:"İslam Dini'nin temel özellikleri arasında hangisi yer almaz?",options:["Evrensel olması","Yalnızca Arap milletine ait olması","Kolaylık ve hoşgörü içermesi","İnsanın akıl ve iradesine hitap etmesi"],correct:1},
+  {id:3,unit:"İtikad",unitClass:"badge-itikad",type:"mc",text:"İmanın şartları kaç tanedir?",options:["4","5","6","7"],correct:2},
+  {id:4,unit:"İtikad",unitClass:"badge-itikad",type:"open",text:"Allah'ın Zati Sıfatlarından üç tanesini yazınız ve kısaca açıklayınız.",correct:"Vücut (var olma), Kıdem (öncesizlik/ezeli olma), Beka (sonrasızlık/ebedi olma), Vahdaniyet (birlik/ortaksızlık), Muhalefetün lil-havadis (yaratılmışlara benzememesi), Kıyam bi-nefsihi (varlığı kendinden olması)"},
+  {id:5,unit:"İtikad",unitClass:"badge-itikad",type:"mc",text:"Meleklerin özellikleri hakkında hangisi doğrudur?",options:["Günah işleyebilirler","Erkek ve dişi olabilirler","Nurdan yaratılmış, günah işlemez varlıklardır","İnsanlar gibi yiyip içerler"],correct:2},
+  {id:6,unit:"İtikad",unitClass:"badge-itikad",type:"mc",text:"Büyük meleklerden Cebrail'in (as) görevi nedir?",options:["Can almak","Peygamberlere vahiy getirmek","Sûra üflemek","Cennet ile ateşi korumak"],correct:1},
+  {id:7,unit:"İtikad",unitClass:"badge-itikad",type:"mc",text:"Aslı korunmuş ve bozulmamış tek ilahi kitap hangisidir?",options:["Tevrat","Zebur","İncil","Kur'an-ı Kerim"],correct:3},
+  {id:8,unit:"İtikad",unitClass:"badge-itikad",type:"open",text:"Peygamberlerin sıfatlarından herhangi dördünü yazıp kısaca açıklayınız.",correct:"Sıdk (doğruluk), Emanet (güvenilirlik), Fetanet (akıllılık/zeka), Tebliğ (Allah'ın mesajını iletmek), İsmet (günahsızlık)"},
+  {id:9,unit:"İtikad",unitClass:"badge-itikad",type:"mc",text:"Ahiret gününe inanmanın faydaları arasında hangisi yoktur?",options:["İnsanı daha sorumlu ve bilinçli kılar","Dünya hayatında daha adil davranmayı sağlar","İnsanı daha çok dünya malı kazanmaya iter","Sabır ve şükrü artırır"],correct:2},
+  {id:10,unit:"İtikad",unitClass:"badge-itikad",type:"mc",text:"Kader ve Kaza ne anlama gelir?",options:["Allah'ın her şeyi önceden bilmesi ve takdir etmesi","Tesadüf olaylar","İnsanın kendi seçimleri","Yalnızca kötü olaylar"],correct:0},
+  {id:11,unit:"İtikad",unitClass:"badge-itikad",type:"open",text:"Kitaplara imanın anlamını kendi cümlelerinizle açıklayınız.",correct:"Allah'ın peygamberlerine gönderdiği kutsal kitaplara inanmak demektir. Bu kitaplar Tevrat (Hz. Musa), Zebur (Hz. Davud), İncil (Hz. İsa) ve Kur'an-ı Kerim'dir (Hz. Muhammed)."},
+  {id:12,unit:"İtikad",unitClass:"badge-itikad",type:"mc",text:"Kur'an'da ismi geçen peygamber sayısı kaçtır?",options:["15","25","30","40"],correct:1},
+  {id:13,unit:"İtikad",unitClass:"badge-itikad",type:"mc",text:"Mucize nedir?",options:["Her insanın yapabileceği olağanüstü bir olay","Peygamberlerin Allah'ın izniyle gösterdiği olağanüstü haller","Bilim insanlarının keşifleri","Meleklerin yardımıyla gerçekleşen olaylar"],correct:1},
+  {id:14,unit:"İbadet",unitClass:"badge-ibadet",type:"mc",text:"İbadet kelimesinin anlamı nedir?",options:["Sadece namaz kılmak","Allah'a karşı kulluk ve boyun eğmek","Sadece oruç tutmak","Camiye gitmek"],correct:1},
+  {id:15,unit:"İbadet",unitClass:"badge-ibadet",type:"mc",text:"Mükellefiyet için gereken şartlar arasında hangisi yer almaz?",options:["Akıllı olmak","Buluğ çağına erişmek","Zengin olmak","Müslüman olmak"],correct:2},
+  {id:16,unit:"İbadet",unitClass:"badge-ibadet",type:"mc",text:"Abdestin farzları kaç tanedir?",options:["3","4","5","6"],correct:1},
+  {id:17,unit:"İbadet",unitClass:"badge-ibadet",type:"open",text:"Abdesti bozan şeylerden en az dördünü yazınız.",correct:"Yellenmek, idrar ve büyük abdest yapmak, kan ve irin akması, kusma, bayılma veya uyuma, sarhoş olmak"},
+  {id:18,unit:"İbadet",unitClass:"badge-ibadet",type:"mc",text:"Gusül abdestini gerektiren durumlar arasında hangisi yoktur?",options:["Cünüp olmak","Hayız (adet)","Nifas (lohusalık)","Küçük abdest bozma"],correct:3},
+  {id:19,unit:"İbadet",unitClass:"badge-ibadet",type:"mc",text:"Teyemmüm ne zaman yapılır?",options:["Her zaman istenildiğinde","Su bulunamadığında veya kullanılamadığında","Yalnızca seferde","Soğuk havada"],correct:1},
+  {id:20,unit:"İbadet",unitClass:"badge-ibadet",type:"mc",text:"Namazın farzları kaç tanedir?",options:["6","7","10","12"],correct:3},
+  {id:21,unit:"İbadet",unitClass:"badge-ibadet",type:"open",text:"Namazın dışındaki farzlarından (şartlarından) en az beşini yazınız.",correct:"Hadesten taharet (abdestli olmak), Necasetten taharet (temiz elbise/yer), Setr-i avret (avret yerini örtmek), İstikbal-i kıble (kıbleye dönmek), Vakit (namaz vakti girmesi), Niyet, İkame (ezan ve kamet)"},
+  {id:22,unit:"İbadet",unitClass:"badge-ibadet",type:"mc",text:"Orucun tanımı nedir?",options:["Sadece su içmekten kaçınmak","Fecirden iftar vaktine kadar yemek, içmek ve cinsi ilişkiden uzak durmak","Yalnızca Ramazan'da aç kalmak","Gün boyu dua etmek"],correct:1},
+  {id:23,unit:"İbadet",unitClass:"badge-ibadet",type:"mc",text:"Orucu bozan şeylerden hangisi keffaret gerektirir?",options:["Ağlamak","Diş fırçalamak","Kasıtlı olarak yiyip içmek","Uyumak"],correct:2},
+  {id:24,unit:"İbadet",unitClass:"badge-ibadet",type:"open",text:"Oruç tutmayı mübah kılan özürleri açıklayınız (en az 3 örnek).",correct:"Hastalık, yolculuk (seferlik), hamilelik ve emzirme, ileri yaş zayıflığı, zorla yaptırılma durumu"},
+  {id:25,unit:"İbadet",unitClass:"badge-ibadet",type:"mc",text:"Zekatın nisap miktarı altın için kaç gramdır?",options:["40 gram","60 gram","80 gram","96 gram"],correct:3},
+  {id:26,unit:"İbadet",unitClass:"badge-ibadet",type:"mc",text:"Zekat kimlere verilmez?",options:["Fakirlere","Anne ve babaya","Yolda kalmış kişilere","Borçlulara"],correct:1},
+  {id:27,unit:"İbadet",unitClass:"badge-ibadet",type:"open",text:"Fıtır sadakası nedir ve ne zaman verilir?",correct:"Ramazan ayının sonunda, bayram namazından önce her Müslümanın fakir kişilere verdiği sadakadır. Bir kişinin bir günlük temel gıda bedeline eşittir."},
+  {id:28,unit:"İbadet",unitClass:"badge-ibadet",type:"mc",text:"Kurban kimlere vaciptir?",options:["Yalnızca erkeklere","Hür, akıllı, buluğa ermiş, nisap miktarı mala sahip Müslümanlara","Tüm Müslümanlara","Yalnızca zenginlere"],correct:1},
+  {id:29,unit:"İbadet",unitClass:"badge-ibadet",type:"mc",text:"Hangi hayvanlar kurban edilebilir?",options:["Tüm evcil hayvanlar","Yalnızca koyunlar","Koyun, keçi, sığır, manda ve deve","Tavuk ve hindi de dahil her hayvan"],correct:2},
+  {id:30,unit:"İbadet",unitClass:"badge-ibadet",type:"mc",text:"Haccın farz olmasının şartları arasında hangisi bulunmaz?",options:["Müslüman olmak","Akıllı ve buluğa ermiş olmak","Yolculuğa maddi ve fiziksel güce sahip olmak","Her yıl gitmek"],correct:3},
+  {id:31,unit:"İbadet",unitClass:"badge-ibadet",type:"open",text:"Umre nedir? Hacc'dan farkı nedir?",correct:"Umre, ihrama girerek Mekke'ye gidip Kabe'yi tavaf etmek ve Safa-Merve arasında sa'y yapmaktan oluşan ibadettir. Hacc'dan farkı: Umre her zaman yapılabilir, Arafat vakfesi yoktur ve farz değil sünnettir."},
+  {id:32,unit:"İbadet",unitClass:"badge-ibadet",type:"mc",text:"Cihad kelimesinin anlamı nedir?",options:["Savaşmak","Allah yolunda çaba ve gayret göstermek","Sadece fiziksel mücadele","Düşmanı yenmek"],correct:1},
+  {id:33,unit:"İbadet",unitClass:"badge-ibadet",type:"mc",text:"Mübarek aylar arasında hangisi yer almaz?",options:["Ramazan","Zilhicce","Muharrem","Şubat"],correct:3},
+  {id:34,unit:"İbadet",unitClass:"badge-ibadet",type:"open",text:"Kadir Gecesi nedir ve neden önemlidir?",correct:"Kadir Gecesi, Ramazan ayının son on gününde, büyük ihtimalle 27. gecesinde bulunan mübarek bir gecedir. Kur'an-ı Kerim bu gecede inmeye başlamıştır. Bin aydan daha hayırlı olduğu bildirilmiştir."},
+  {id:35,unit:"Siyer",unitClass:"badge-siyer",type:"mc",text:"Hz. Muhammed (s.a.v.) hangi şehirde doğmuştur?",options:["Medine","Taif","Mekke","Kudüs"],correct:2},
+  {id:36,unit:"Siyer",unitClass:"badge-siyer",type:"mc",text:"Hz. Muhammed'in (s.a.v.) babası kimdir?",options:["Abdullah","Abdulmuttalib","Ebu Talib","Hamza"],correct:0},
+  {id:37,unit:"Siyer",unitClass:"badge-siyer",type:"open",text:"Peygamberimizin (s.a.v.) sütannesi kimdir ve bu dönem neden önemliydi?",correct:"Halime es-Sa'diyye. Bu dönem önemlidir çünkü Peygamberimiz çöl havasında büyüdü, güçlü ve sağlıklı gelişti, aynı zamanda saf Arapça öğrendi."},
+  {id:38,unit:"Siyer",unitClass:"badge-siyer",type:"mc",text:"Hz. Muhammed (s.a.v.) ilk evliliğini kiminle yapmıştır?",options:["Hz. Aişe","Hz. Hatice","Hz. Zeynep","Hz. Hafsa"],correct:1},
+  {id:39,unit:"Siyer",unitClass:"badge-siyer",type:"mc",text:"Peygamberimiz (s.a.v.) ilk vahyi kaç yaşında almıştır?",options:["30","35","40","45"],correct:2},
+  {id:40,unit:"Siyer",unitClass:"badge-siyer",type:"mc",text:"Müslümanların Habeşistan'a hicret etmelerinin sebebi nedir?",options:["Ticaret yapmak","Kureyşlilerin baskı ve işkencelerinden kaçmak","İklimi beğenmedikleri için","Halife buyruğuyla"],correct:1},
+  {id:41,unit:"Siyer",unitClass:"badge-siyer",type:"open",text:"Mi'rac Mucizesi nedir? Kısaca açıklayınız.",correct:"Mi'rac, Peygamberimizin (s.a.v.) bir gece Mescid-i Haram'dan Mescid-i Aksa'ya (İsra), oradan da göklere yükselerek Allah'ın huzuruna çıkmasıdır. Bu yolculukta beş vakit namaz farz kılınmıştır."},
+  {id:42,unit:"Siyer",unitClass:"badge-siyer",type:"mc",text:"Birinci Akabe Biatı'nda kaç kişi biat etmiştir?",options:["6","12","25","70"],correct:1},
+  {id:43,unit:"Siyer",unitClass:"badge-siyer",type:"mc",text:"Hicret hangi yılda gerçekleşmiştir?",options:["610","615","622","630"],correct:2},
+  {id:44,unit:"Siyer",unitClass:"badge-siyer",type:"open",text:"Peygamberimizin (s.a.v.) gençliğindeki 'El-Emin' lakabını nasıl kazandığını açıklayınız.",correct:"Hz. Muhammed gençliğinden itibaren dürüstlüğü, güvenilirliği ve doğruluğuyla tanınırdı. Hiç yalan söylemez, verdiği sözü tutar, emanetlere hıyanet etmezdi. Bu özellikleri nedeniyle Mekkeliler ona 'El-Emin' (güvenilir kişi) lakabını verdiler."},
+  {id:45,unit:"Siyer",unitClass:"badge-siyer",type:"mc",text:"Kubâ Mescidi'nin önemi nedir?",options:["İslam'ın ilk mescidi olması","En büyük cami olması","Hz. Ali tarafından yapılması","Medine'nin merkezinde olması"],correct:0}
+];
+
+// ═══════ STATE ═══════
+let state = {
+  student:{}, questions:[], qIndex:0,
+  answers:{}, flags:new Set(),
+  timerInterval:null, timerSeconds:EXAM_MINUTES*60,
+  startTime:null, result:null
+};
+
+function shuffle(arr){
+  let a=[...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ═══════ AUTO-SAVE ═══════
+function saveProgress(){
+  const data = {
+    student: state.student,
+    questions: state.questions.map(q=>q.id),
+    answers: state.answers,
+    flags: [...state.flags],
+    qIndex: state.qIndex,
+    timerSeconds: state.timerSeconds,
+    savedAt: Date.now()
+  };
+  localStorage.setItem('exam_progress_v2', JSON.stringify(data));
+}
+
+function loadProgress(){
+  try{
+    const d = JSON.parse(localStorage.getItem('exam_progress_v2'));
+    if(!d) return null;
+    if(Date.now()-d.savedAt > 120*60*1000) return null; // 2 saat geçmişse iptal
+    return d;
+  }catch(e){return null;}
+}
+
+function clearProgress(){
+  localStorage.removeItem('exam_progress_v2');
+}
+
+// Check for resume on welcome load
+window.addEventListener('load',()=>{
+  const prog = loadProgress();
+  const wrap = document.getElementById('resume-banner-wrap');
+  if(prog){
+    const mins = Math.round((Date.now()-prog.savedAt)/60000);
+    wrap.innerHTML=`<div class="resume-banner">
+      <span style="font-size:20px">💾</span>
+      <div>
+        <strong>${prog.student.name}</strong> için kaydedilmiş bir sınav bulundu (${mins} dakika önce).
+        <div class="resume-actions">
+          <button class="btn btn-primary btn-sm" onclick="resumeExam()">Devam Et</button>
+          <button class="btn btn-secondary btn-sm" onclick="discardResume()">İptal Et</button>
+        </div>
+      </div>
+    </div>`;
+  }
+});
+
+function resumeExam(){
+  const prog = loadProgress();
+  if(!prog) return;
+  state.student = prog.student;
+  state.questions = prog.questions.map(id=>ALL_QUESTIONS.find(q=>q.id===id));
+  state.answers = prog.answers;
+  state.flags = new Set(prog.flags);
+  state.qIndex = prog.qIndex;
+  state.timerSeconds = prog.timerSeconds;
+  document.getElementById('exam-hdr-name').textContent = state.student.name;
+  document.getElementById('exam-hdr-sub').textContent = (state.student.class||'') + ' — İslam Dersleri';
+  showScreen('screen-exam');
+  renderQ();
+  startTimer();
+}
+
+function discardResume(){
+  clearProgress();
+  document.getElementById('resume-banner-wrap').innerHTML='';
+}
+
+// ═══════ EXAM START ═══════
+function startExam(){
+  const name = document.getElementById('student-name').value.trim();
+  const cls = document.getElementById('student-class').value.trim();
+  if(!name){alert('Lütfen adınızı giriniz!');return;}
+  clearProgress();
+  state.student = {name, class:cls||'—'};
+  state.questions = shuffle(ALL_QUESTIONS);
+  state.qIndex = 0;
+  state.answers = {};
+  state.flags = new Set();
+  state.timerSeconds = EXAM_MINUTES * 60;
+  state.startTime = Date.now();
+  document.getElementById('exam-hdr-name').textContent = name;
+  document.getElementById('exam-hdr-sub').textContent = (cls||'') + ' — İslam Dersleri';
+  showScreen('screen-exam');
+  renderQ();
+  startTimer();
+}
+
+// ═══════ TIMER ═══════
+function startTimer(){
+  clearInterval(state.timerInterval);
+  updateTimerDisplay();
+  state.timerInterval = setInterval(()=>{
+    state.timerSeconds--;
+    updateTimerDisplay();
+    if(state.timerSeconds <= 0){
+      clearInterval(state.timerInterval);
+      alert('Süre doldu! Sınavınız otomatik olarak teslim ediliyor.');
+      submitExam();
+    }
+    if(state.timerSeconds % 30 === 0) saveProgress();
+  },1000);
+}
+
+function updateTimerDisplay(){
+  const m = Math.floor(state.timerSeconds/60);
+  const s = state.timerSeconds%60;
+  const str = String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  const el = document.getElementById('timer-display');
+  if(!el) return;
+  el.innerHTML = '⏱ '+str;
+  el.className = 'timer-badge';
+  if(state.timerSeconds <= 60) el.classList.add('crit');
+  else if(state.timerSeconds <= 600) el.classList.add('warn');
+}
+
+// ═══════ FLAG ═══════
+function toggleFlag(){
+  const q = state.questions[state.qIndex];
+  if(state.flags.has(q.id)) state.flags.delete(q.id);
+  else state.flags.add(q.id);
+  renderFlagBtn();
+  renderOverview();
+}
+
+function renderFlagBtn(){
+  const q = state.questions[state.qIndex];
+  const btn = document.getElementById('flag-btn');
+  if(state.flags.has(q.id)){
+    btn.textContent='🚩 İşaretlendi';
+    btn.classList.add('flagged');
+  } else {
+    btn.textContent='🚩 İşaretle';
+    btn.classList.remove('flagged');
+  }
+}
+
+// ═══════ RENDER QUESTION ═══════
+function renderQ(){
+  const q = state.questions[state.qIndex];
+  const total = state.questions.length;
+
+  document.getElementById('q-counter').textContent=`Soru ${state.qIndex+1} / ${total}`;
+  document.getElementById('q-unit-label').textContent=q.unit+' Ünitesi';
+  document.getElementById('prog-fill').style.width=((state.qIndex+1)/total*100)+'%';
+
+  const header = document.getElementById('q-header');
+  const typeLabel = q.type==='mc'?'Çoktan Seçmeli':'Açık Uçlu';
+  const typeClass = q.type==='mc'?'tag-mc':'tag-open';
+  header.innerHTML=`<span class="q-unit-tag ${q.unitClass}">${q.unit}</span><span class="q-type-tag ${typeClass}">${typeLabel}</span>`;
+
+  document.getElementById('q-text').textContent=q.text;
+
+  const wrap=document.getElementById('options-wrap');
+  wrap.innerHTML='';
+
+  if(q.type==='mc'){
+    ['A','B','C','D'].forEach((letter,i)=>{
+      const btn=document.createElement('button');
+      btn.className='option'+(state.answers[q.id]===i?' selected':'');
+      btn.innerHTML=`<span class="option-letter">${letter}</span><span>${q.options[i]}</span>`;
+      btn.onclick=()=>{
+        state.answers[q.id]=i;
+        document.querySelectorAll('.option').forEach(o=>{
+          o.classList.remove('selected');
+          o.querySelector('.option-letter').style.background='';
+          o.querySelector('.option-letter').style.color='';
+        });
+        btn.classList.add('selected');
+        btn.querySelector('.option-letter').style.background='var(--g2)';
+        btn.querySelector('.option-letter').style.color='white';
+        renderOverview();
+        saveProgress();
+      };
+      wrap.appendChild(btn);
+    });
+  } else {
+    const ta=document.createElement('textarea');
+    ta.className='open-ta';
+    ta.placeholder='Cevabınızı buraya yazınız...';
+    ta.value=state.answers[q.id]||'';
+    const cc=document.createElement('div');
+    cc.className='char-count';
+    cc.textContent=`${ta.value.length} karakter`;
+    ta.oninput=()=>{
+      state.answers[q.id]=ta.value;
+      cc.textContent=`${ta.value.length} karakter`;
+      renderOverview();
+      saveProgress();
+    };
+    wrap.appendChild(ta);
+    wrap.appendChild(cc);
+  }
+
+  const prev=document.getElementById('btn-prev');
+  const next=document.getElementById('btn-next');
+  prev.style.display=state.qIndex>0?'inline-flex':'none';
+  const isLast=state.qIndex===total-1;
+  next.textContent=isLast?'Sınavı Tamamla ✓':'İleri →';
+  next.className=isLast?'btn btn-gold':'btn btn-primary';
+
+  renderFlagBtn();
+  renderOverview();
+  window.scrollTo(0,0);
+}
+
+function renderOverview(){
+  const wrap=document.getElementById('q-overview');
+  wrap.innerHTML=state.questions.map((q,i)=>{
+    let cls='q-dot';
+    if(state.answers[q.id]!==undefined && state.answers[q.id]!=='') cls+=' answered';
+    if(state.flags.has(q.id)) cls+=' flagged';
+    if(i===state.qIndex) cls+=' current';
+    return `<div class="${cls}" onclick="jumpTo(${i})" title="Soru ${i+1}${state.flags.has(q.id)?' 🚩':''}">${i+1}</div>`;
+  }).join('');
+}
+
+function jumpTo(i){
+  state.qIndex=i;
+  renderQ();
+}
+
+function nextQ(){
+  const q=state.questions[state.qIndex];
+  if(q.type==='mc' && state.answers[q.id]===undefined){
+    if(!confirm('Bu soruyu boş bırakmak istiyor musunuz?')) return;
+  }
+  if(state.qIndex===state.questions.length-1){
+    submitExam();
+  } else {
+    state.qIndex++;
+    renderQ();
+  }
+}
+
+function prevQ(){
+  if(state.qIndex>0){state.qIndex--;renderQ();}
+}
+
+// Keyboard navigation
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('screen-exam').classList.contains('active')){
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'){
+      if(state.qIndex<state.questions.length-1){state.qIndex++;renderQ();}
+    } else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){
+      if(state.qIndex>0){state.qIndex--;renderQ();}
+    }
+  }
+});
+
+// ═══════ SUBMIT ═══════
+async function submitExam(){
+  if(!confirm('Sınavı tamamlamak istediğinizden emin misiniz?')) return;
+  clearInterval(state.timerInterval);
+  clearProgress();
+  const timeUsed = state.startTime ? Math.round((Date.now()-state.startTime)/60000) : null;
+  showScreen('screen-grading');
+
+  const result = {
+    student: state.student,
+    endTime: new Date().toISOString(),
+    timeMinutes: timeUsed,
+    answers: [],
+    totalScore: 0,
+    maxScore: 0,
+    status: 'grading'
+  };
+
+  // Step 0: MC grading
+  setGradingStep(0,'active');
+  await sleep(400);
+  for(const q of state.questions){
+    const given = state.answers[q.id];
+    const entry = {
+      qid:q.id, unit:q.unit, text:q.text, type:q.type,
+      given: given!==undefined ? given : undefined,
+      correct: q.correct,
+      options: q.options,
+      score:0, maxScore:2, aiFeedback:''
+    };
+    if(q.type==='mc'){
+      entry.score = (given===q.correct)?2:0;
+      entry.aiFeedback = (given===q.correct)?'Doğru cevap.':'Yanlış cevap.';
+      result.totalScore += entry.score;
+    }
+    result.maxScore += 2;
+    result.answers.push(entry);
+  }
+  setGradingStep(0,'done'); setGradingStep(1,'active');
+
+  // Step 1: AI grading
+  const openEntries = result.answers.filter(a=>a.type==='open');
+  let doneCount=0;
+  for(const entry of openEntries){
+    const given = entry.given||'';
+    document.getElementById('grading-progress-text').textContent=`Açık uçlu: ${doneCount+1} / ${openEntries.length} değerlendiriliyor...`;
+    try {
+      const ai = await gradeOpen(entry.text, given, entry.correct);
+      entry.score = ai.score;
+      entry.aiFeedback = ai.feedback;
+    } catch(e){
+      entry.score = given.trim().length > 5 ? 1 : 0;
+      entry.aiFeedback = 'Otomatik değerlendirme yapıldı.';
+    }
+    result.totalScore += entry.score;
+    doneCount++;
+  }
+  setGradingStep(1,'done'); setGradingStep(2,'active');
+  await sleep(300);
+
+  // Step 2: Calculate
+  result.percentage = Math.round(result.totalScore/result.maxScore*100);
+  result.status = 'done';
+  setGradingStep(2,'done'); setGradingStep(3,'active');
+  await sleep(300);
+
+  // Step 3: Save
+  saveResult(result);
+  setGradingStep(3,'done');
+  await sleep(400);
+
+  state.result = result;
+  showResultScreen(result);
+}
+
+function setGradingStep(i,cls){
+  for(let j=0;j<4;j++){
+    const el=document.getElementById('gstep-'+j);
+    if(el) el.className='grading-step'+(j===i?' '+cls:'');
+  }
+}
+
+function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+
+// ═══════ AI GRADING ═══════
+async function gradeOpen(question, answer, modelAnswer){
+  if(!answer||answer.trim().length<3){
+    return {score:0, feedback:'Cevap verilmedi veya çok kısa.'};
+  }
+  const prompt=`Sen bir İslam dersleri öğretmenisin. Aşağıdaki soruyu değerlendir.
+
+Soru: ${question}
+Model cevap: ${modelAnswer}
+Öğrenci cevabı: ${answer}
+
+Puanlama: 2=doğru ve yeterli, 1=kısmen doğru/eksik, 0=yanlış/boş
+
+SADECE şu JSON formatında cevap ver, başka hiçbir şey yazma:
+{"score": <0,1,2>, "feedback": "<Kısa Türkçe geri bildirim, max 12 kelime>"}`;
+
+  const resp = await fetch("https://api.anthropic.com/v1/messages",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+      model:"claude-sonnet-4-20250514",
+      max_tokens:120,
+      messages:[{role:"user",content:prompt}]
+    })
+  });
+  const data = await resp.json();
+  const text = data.content[0].text.trim().replace(/```json|```/g,'').trim();
+  const parsed = JSON.parse(text);
+  return {
+    score: Math.min(2,Math.max(0,parseInt(parsed.score)||0)),
+    feedback: parsed.feedback||''
+  };
+}
+
+// ═══════ RESULT SCREEN ═══════
+function showResultScreen(r){
+  showScreen('screen-result');
+
+  const pct = r.percentage;
+  const msg = SCORE_MESSAGES.find(m=>pct>=m.min);
+
+  // Hero
+  document.getElementById('result-hero-wrap').innerHTML=`
+  <div class="result-hero">
+    <div class="result-name">${r.student.name} — ${r.student.class}</div>
+    <div class="result-score-wrap">
+      <div class="result-score-num" id="score-counter">0</div>
+      <div class="result-score-pct">/ 100 Puan</div>
+    </div>
+    <div class="result-score-detail">${r.totalScore} / ${r.maxScore} puan • ${r.answers.length} soru</div>
+    <div class="result-message">${msg.msg}</div>
+    <div class="result-arabic">${msg.ar}</div>
+    <span class="result-grade-pill ${msg.grade}">${msg.label}</span>
+  </div>`;
+
+  // Animate counter
+  animateCounter('score-counter', 0, pct, 1200);
+
+  // Confetti for good scores
+  if(pct >= 60) launchConfetti(pct >= 75 ? 80 : 30);
+
+  // Unit breakdown
+  const units = ['İtikad','İbadet','Siyer'];
+  const unitColors = { 'İtikad':'#2a4a8a', 'İbadet':'var(--g2)', 'Siyer':'var(--gold-d)' };
+  document.getElementById('unit-breakdown').innerHTML = units.map(u=>{
+    const up = unitPct(r,u);
+    return `<div class="unit-card">
+      <div class="unit-card-name">${u}</div>
+      <div class="unit-card-pct" style="color:${unitColors[u]}">${up}%</div>
+      <div class="unit-card-bar"><div class="unit-card-fill" style="background:${unitColors[u]};width:0%" data-w="${up}"></div></div>
+    </div>`;
+  }).join('');
+  setTimeout(()=>{
+    document.querySelectorAll('.unit-card-fill').forEach(el=>{
+      el.style.width=el.dataset.w+'%';
+    });
+  },300);
+
+  // Badges
+  const earned = BADGES.filter(b=>b.cond(r));
+  if(earned.length){
+    document.getElementById('badges-card').style.display='block';
+    document.getElementById('badges-wrap').innerHTML = earned.map(b=>
+      `<span class="badge-earned">${b.icon} ${b.label}</span>`
+    ).join('');
+  }
+
+  // Review list
+  document.getElementById('review-list').innerHTML = r.answers.map((a,i)=>{
+    const cls = a.score===2?'review-correct':a.score>0?'review-partial':'review-wrong';
+    const icon = a.score===2?'✅':a.score>0?'⚠️':'❌';
+    let givenText;
+    if(a.type==='mc'){
+      const letters=['A','B','C','D'];
+      givenText = a.given!==undefined ? `${letters[a.given]}: ${a.options[a.given]}` : 'Boş bırakıldı';
+    } else {
+      givenText = a.given||'Boş bırakıldı';
+    }
+    const scoreCls = a.score===2?'s2':a.score===1?'s1':'s0';
+    return `<div class="review-item ${cls}">
+      <div class="review-q"><span class="review-icon">${icon}</span><span>S${i+1}. ${a.text}</span></div>
+      <div class="review-given">Cevabınız: ${givenText}</div>
+      <div class="review-score ${scoreCls}">Puan: ${a.score} / ${a.maxScore}</div>
+      ${a.aiFeedback?`<div class="review-feedback">💬 ${a.aiFeedback}</div>`:''}
+    </div>`;
+  }).join('');
+}
+
+function toggleReview(){
+  const sec=document.getElementById('review-section');
+  const btn=document.getElementById('review-toggle-btn');
+  const visible=sec.style.display!=='none';
+  sec.style.display=visible?'none':'block';
+  btn.classList.toggle('open',!visible);
+}
+
+function animateCounter(id, from, to, duration){
+  const el=document.getElementById(id);
+  if(!el) return;
+  const start=Date.now();
+  const tick=()=>{
+    const elapsed=Date.now()-start;
+    const progress=Math.min(elapsed/duration,1);
+    const ease=1-Math.pow(1-progress,3);
+    el.textContent=Math.round(from+(to-from)*ease);
+    if(progress<1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+function launchConfetti(count){
+  const wrap=document.getElementById('confetti-wrap');
+  wrap.innerHTML='';
+  const colors=['#1a6b3c','#c9954a','#2a4a8a','#dc2626','#d97706','#0f4c2a'];
+  for(let i=0;i<count;i++){
+    const p=document.createElement('div');
+    p.className='confetti-piece';
+    p.style.cssText=`
+      left:${Math.random()*100}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      border-radius:${Math.random()>0.5?'50%':'2px'};
+      width:${6+Math.random()*8}px;
+      height:${6+Math.random()*8}px;
+      animation:fall ${2+Math.random()*3}s ${Math.random()*2}s linear forwards;
+    `;
+    wrap.appendChild(p);
+  }
+  setTimeout(()=>wrap.innerHTML='',6000);
+}
+
+function newExam(){
+  showScreen('screen-welcome');
+}
+
+// ═══════ STORAGE ═══════
+function saveResult(result){
+  const all=getResults();
+  all.push(result);
+  localStorage.setItem('exam_results_v2',JSON.stringify(all));
+}
+
+function getResults(){
+  try{return JSON.parse(localStorage.getItem('exam_results_v2'))||[];}
+  catch(e){return [];}
+}
+
+function clearAll(){
+  if(confirm('Tüm sonuçları kalıcı olarak silmek istediğinizden emin misiniz?')){
+    localStorage.removeItem('exam_results_v2');
+    loadTeacher();
+  }
+}
+
+// ═══════ TEACHER LOGIN ═══════
+function teacherLogin(){
+  const pin=document.getElementById('teacher-pin').value;
+  if(pin===TEACHER_PIN){ loadTeacher(); showScreen('screen-teacher'); }
+  else { alert('Hatalı şifre!'); }
+}
+
+function loadTeacher(){
+  const results=getResults();
+  const q=HOCA_QUOTES[Math.floor(Math.random()*HOCA_QUOTES.length)];
+  document.getElementById('hoca-quote').textContent=`"${q.q}" — ${q.src}`;
+  document.getElementById('hoca-arabic').textContent=q.ar;
+
+  document.getElementById('st-total').textContent=results.length;
+  if(results.length){
+    const avg=Math.round(results.reduce((s,r)=>s+r.percentage,0)/results.length);
+    document.getElementById('st-avg').textContent=avg+'%';
+    document.getElementById('st-pass').textContent=results.filter(r=>r.percentage>=60).length;
+    // mini chart
+    const units=['İtikad','İbadet','Siyer'];
+    document.getElementById('mini-chart-wrap').style.display='block';
+    document.getElementById('mini-chart').innerHTML=units.map(u=>{
+      const avgs=results.map(r=>unitPct(r,u));
+      const ua=Math.round(avgs.reduce((a,b)=>a+b,0)/avgs.length);
+      const cls=ua>=75?'':ua>=50?'amber':'red';
+      return `<div class="chart-row">
+        <div class="chart-label">${u}</div>
+        <div class="chart-bar-wrap"><div class="chart-bar ${cls}" style="width:${ua}%"></div></div>
+        <div class="chart-pct">${ua}%</div>
+      </div>`;
+    }).join('');
+  } else {
+    document.getElementById('st-avg').textContent='—';
+    document.getElementById('st-pass').textContent='0';
+    document.getElementById('mini-chart-wrap').style.display='none';
+  }
+  renderStudentList();
+}
+
+let currentTab='list';
+function showTeacherTab(tab, el){
+  currentTab=tab;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tab-list').style.display=tab==='list'?'block':'none';
+  document.getElementById('tab-detail').style.display=tab==='detail'?'block':'none';
+  document.getElementById('t-search-wrap').style.display=tab==='list'?'block':'none';
+}
+
+function renderStudentList(){
+  const search=(document.getElementById('t-search')||{}).value||'';
+  const results=getResults().filter(r=>
+    !search||r.student.name.toLowerCase().includes(search.toLowerCase())
+  );
+  const list=document.getElementById('student-list');
+  if(!results.length){
+    list.innerHTML='<div class="empty-state"><div class="empty-icon">📭</div><div class="empty-text">Henüz sonuç yok.</div></div>';
+    document.getElementById('t-search-wrap').style.display='none';
+    return;
+  }
+  document.getElementById('t-search-wrap').style.display='block';
+  list.innerHTML=results.map((r,i)=>{
+    const cls=r.percentage>=75?'score-high':r.percentage>=50?'score-mid':'score-low';
+    const d=new Date(r.endTime);
+    const ds=d.toLocaleDateString('tr-TR')+' '+d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+    const timeStr = r.timeMinutes?` • ${r.timeMinutes} dk`:'';
+    return `<div class="student-row" onclick="showDetail(${getResults().indexOf(r)})">
+      <div>
+        <div class="student-name">${r.student.name}</div>
+        <div class="student-meta">${r.student.class} — ${ds}${timeStr}</div>
+      </div>
+      <span class="score-badge ${cls}">${r.percentage}%</span>
+    </div>`;
+  }).join('');
+}
+
+function showDetail(idx){
+  const r=getResults()[idx];
+  if(!r) return;
+  showTeacherTab('detail',document.querySelectorAll('.tab')[1]);
+  const d=new Date(r.endTime);
+  let html=`<div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:.9rem">
+      <div><strong style="font-size:16px">${r.student.name}</strong> <span style="color:var(--muted);font-size:13px">— ${r.student.class}</span></div>
+      <span class="score-badge ${r.percentage>=75?'score-high':r.percentage>=50?'score-mid':'score-low'}" style="font-size:15px">${r.percentage}% (${r.totalScore}/${r.maxScore})</span>
+    </div>
+    <div style="font-size:11px;color:var(--muted);margin-bottom:.9rem;font-weight:600">${d.toLocaleDateString('tr-TR')} ${d.toLocaleTimeString('tr-TR')}${r.timeMinutes?' • '+r.timeMinutes+' dakika':''}</div>`;
+
+  r.answers.forEach((a,i)=>{
+    const cls=a.score===a.maxScore?'answer-correct':a.score>0?'answer-partial':'answer-wrong';
+    const icon=a.score===a.maxScore?'✅':a.score>0?'⚠️':'❌';
+    const ptsCls=a.score===a.maxScore?'p2':a.score>0?'p1':'p0';
+    const givenText = a.type==='mc'
+      ? (a.given!==undefined?['A','B','C','D'][a.given]+': '+(a.options?a.options[a.given]:'—'):'Boş')
+      : (a.given||'Boş');
+    html+=`<div class="answer-row ${cls}">
+      <div class="answer-q">${icon} S${i+1}. ${a.text}</div>
+      <div class="answer-given">Cevap: ${givenText}</div>
+      <div class="answer-pts ${ptsCls}">Puan: ${a.score}/${a.maxScore}</div>
+      ${a.aiFeedback?`<div class="ai-note">🤖 ${a.aiFeedback}</div>`:''}
+    </div>`;
+  });
+  html+='</div>';
+  document.getElementById('detail-wrap').innerHTML=html;
+  window.scrollTo(0,0);
+}
+
+// ═══════ CSV EXPORT ═══════
+function exportCSV(){
+  const results=getResults();
+  if(!results.length){alert('Henüz sonuç yok!');return;}
+  let csv='Ad Soyad,Sınıf,Tarih,Puan (%),Toplam Puan,Maks Puan,Süre (dk),İtikad %,İbadet %,Siyer %\n';
+  results.forEach(r=>{
+    const d=new Date(r.endTime).toLocaleDateString('tr-TR');
+    csv+=`"${r.student.name}","${r.student.class}","${d}",${r.percentage},${r.totalScore},${r.maxScore},${r.timeMinutes||''},${unitPct(r,'İtikad')},${unitPct(r,'İbadet')},${unitPct(r,'Siyer')}\n`;
+  });
+  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='sinav_sonuclari.csv';
+  a.click();
+}
+</script>
+</body>
+</html>
